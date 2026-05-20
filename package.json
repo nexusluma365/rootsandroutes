@@ -1,0 +1,17 @@
+{
+  "name": "roots-and-routes",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Roots & Routes landing page with Netlify and Stripe embedded checkout.",
+  "scripts": {
+    "dev": "netlify dev",
+    "check": "node --check netlify/functions/create-embedded-checkout-session.js"
+  },
+  "dependencies": {
+    "stripe": "^18.0.0"
+  },
+  "devDependencies": {
+    "netlify-cli": "^17.38.1"
+  }
+}
+

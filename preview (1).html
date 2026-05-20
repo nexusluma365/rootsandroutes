@@ -369,7 +369,6 @@ h2 span { color:var(--orange); }
 </div>
 
 <script>
-  const STRIPE_PUBLISHABLE_KEY = 'pk_test_REPLACE_WITH_YOUR_STRIPE_PUBLISHABLE_KEY';
   const CREATE_CHECKOUT_SESSION_ENDPOINT = '/.netlify/functions/create-embedded-checkout-session';
 
   const signupModal = document.querySelector('#signupModal');
@@ -443,10 +442,11 @@ h2 span { color:var(--orange); }
       });
 
       if (!response.ok) throw new Error('Unable to create Stripe checkout session.');
-      const { clientSecret } = await response.json();
+      const { clientSecret, publishableKey } = await response.json();
       if (!clientSecret) throw new Error('Missing Stripe client secret.');
+      if (!publishableKey) throw new Error('Missing Stripe publishable key.');
 
-      const stripe = Stripe(STRIPE_PUBLISHABLE_KEY);
+      const stripe = Stripe(publishableKey);
       embeddedCheckout = await stripe.initEmbeddedCheckout({ clientSecret });
       checkoutLoading.classList.remove('is-visible');
       embeddedCheckout.mount('#stripe-checkout');
