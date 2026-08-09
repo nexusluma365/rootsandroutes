@@ -1,0 +1,218 @@
+/*
+  Roots & Routes reusable globe animation
+  Drop this stylesheet beside the assets folder, then use the markup from README.md.
+*/
+
+.rr-globe-stage,
+.rr-globe-stage * {
+  box-sizing: border-box;
+}
+
+.rr-globe-stage {
+  --rr-globe-earth-texture: url("./assets/earth-map.png");
+  --rr-globe-cloud-texture: url("./assets/earth-clouds.png");
+  --rr-globe-button-start: #ff8a2a;
+  --rr-globe-button-end: #d94e00;
+  --rr-globe-heading-font: "Oswald", Impact, "Arial Narrow", sans-serif;
+  --rr-globe-body-font: "Open Sans", Arial, sans-serif;
+
+  position: relative;
+  width: min(100%, 420px);
+  min-height: 520px;
+  overflow: visible;
+}
+
+.rr-trip-globe-wrap {
+  position: absolute;
+  left: 149px;
+  top: calc(50% - 48px);
+  z-index: 1;
+  width: 126px;
+  height: 126px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  animation: rrGlobeFloat 5.5s ease-in-out infinite;
+  transform: translateY(-50%);
+}
+
+.rr-trip-globe {
+  width: 112px;
+  height: 112px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 50%;
+  isolation: isolate;
+  background-image: var(--rr-globe-earth-texture);
+  background-size: auto 100%;
+  background-repeat: repeat-x;
+  background-position: 0 center;
+  animation: rrEarthRotate 60s linear infinite;
+  transform: translateZ(0) scale(4);
+  filter: brightness(1.18) saturate(1.12);
+  will-change: background-position;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow:
+    0 0 18px rgba(195, 244, 255, .34),
+    0 0 48px rgba(70, 190, 255, .22),
+    -4px 0 8px rgba(220, 250, 255, 1) inset,
+    8px 1px 14px rgba(0, 0, 0, .72) inset,
+    -12px -1px 22px rgba(195, 244, 255, .62) inset,
+    96px 0 20px rgba(0, 0, 0, .24) inset,
+    48px 0 16px rgba(0, 0, 0, .42) inset;
+}
+
+.rr-trip-globe::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 50%;
+  pointer-events: none;
+  background-image: var(--rr-globe-cloud-texture);
+  background-size: auto 100%;
+  background-repeat: repeat-x;
+  background-position: 0 center;
+  opacity: .30;
+  mix-blend-mode: screen;
+  filter: brightness(1.16) contrast(1.18);
+  animation: rrCloudRotate 90s linear infinite;
+  will-change: background-position;
+  transform: translateZ(0);
+}
+
+.rr-trip-globe::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: 50%;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 72% 34%, rgba(210, 248, 255, .34), rgba(210, 248, 255, .08) 28%, transparent 54%),
+    radial-gradient(circle at 18% 50%, rgba(0, 0, 0, .08), rgba(0, 0, 0, .30) 58%, rgba(0, 0, 0, .28) 100%);
+  box-shadow:
+    inset -6px 0 10px rgba(255, 255, 255, .10),
+    inset 10px 0 18px rgba(0, 0, 0, .18),
+    inset 0 -10px 18px rgba(0, 0, 0, .22);
+}
+
+.rr-globe-cta {
+  position: absolute;
+  left: calc(50% - 9.6px);
+  bottom: -4px;
+  z-index: 3;
+  transform: translateX(-50%);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 280px;
+  min-height: 74px;
+  padding: 13px 26px 15px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--rr-globe-button-start) 0%, var(--rr-globe-button-end) 100%);
+  color: #fff;
+  box-shadow: 0 16px 34px rgba(249, 115, 22, .34), 0 0 0 1px rgba(255, 255, 255, .18) inset;
+  font-family: var(--rr-globe-heading-font);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: .045em;
+  text-transform: uppercase;
+  text-decoration: none;
+  text-align: center;
+  white-space: nowrap;
+  transition: transform .15s, box-shadow .15s, filter .15s;
+}
+
+.rr-globe-cta small {
+  display: block;
+  font-family: var(--rr-globe-body-font);
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: .12em;
+  opacity: .86;
+}
+
+.rr-globe-cta span {
+  display: block;
+}
+
+.rr-globe-cta:hover {
+  transform: translate(-50%, -2px);
+  filter: brightness(1.04);
+  box-shadow: 0 22px 42px rgba(249, 115, 22, .42), 0 0 0 1px rgba(255, 255, 255, .22) inset;
+}
+
+@keyframes rrEarthRotate {
+  0% { background-position: 0 center; }
+  100% { background-position: -2048px center; }
+}
+
+@keyframes rrCloudRotate {
+  0% { background-position: 0 center; }
+  100% { background-position: -1024px center; }
+}
+
+@keyframes rrGlobeFloat {
+  0%, 100% { transform: translate3d(0, -50%, 0); }
+  50% { transform: translate3d(0, calc(-50% - 9px), 0); }
+}
+
+@media (max-width: 920px) {
+  .rr-globe-stage {
+    min-height: 500px;
+  }
+}
+
+@media (max-width: 640px) {
+  .rr-globe-stage {
+    width: 100%;
+    min-height: 470px;
+  }
+
+  .rr-trip-globe-wrap {
+    left: 50%;
+    top: 42%;
+    animation-name: rrGlobeFloatCentered;
+    transform: translate(-50%, -50%);
+  }
+
+  .rr-trip-globe {
+    transform: translateZ(0) scale(2.85);
+  }
+
+  .rr-globe-cta {
+    left: 50%;
+    bottom: 8px;
+    width: min(100%, 300px);
+    min-width: 0;
+    min-height: 72px;
+    padding-inline: 20px;
+    font-size: 18px;
+    white-space: normal;
+  }
+
+  .rr-globe-cta:hover {
+    transform: translate(-50%, -2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rr-trip-globe-wrap,
+  .rr-trip-globe,
+  .rr-trip-globe::before {
+    animation-duration: 1ms;
+    animation-iteration-count: 1;
+  }
+}
+
+@keyframes rrGlobeFloatCentered {
+  0%, 100% { transform: translate3d(-50%, -50%, 0); }
+  50% { transform: translate3d(-50%, calc(-50% - 9px), 0); }
+}

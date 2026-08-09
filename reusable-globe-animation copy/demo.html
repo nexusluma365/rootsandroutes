@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reusable Globe Animation Demo</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./globe.css">
+<style>
+  body {
+    min-height: 100vh;
+    margin: 0;
+    display: grid;
+    place-items: center;
+    background: #080808;
+  }
+
+  .demo-shell {
+    width: min(100% - 32px, 760px);
+    display: grid;
+    justify-items: center;
+  }
+</style>
+</head>
+<body>
+  <main class="demo-shell">
+    <div class="rr-globe-stage" aria-label="Rotating earth globe">
+      <div class="rr-trip-globe-wrap" aria-hidden="true">
+        <div class="rr-trip-globe"></div>
+      </div>
+      <a href="#" class="rr-globe-cta"><small>7-Day Trial Access</small><span>Book Your Next Trip</span></a>
+    </div>
+  </main>
+</body>
+</html>

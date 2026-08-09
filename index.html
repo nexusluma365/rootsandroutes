@@ -15,6 +15,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <script src="https://js.stripe.com/v3/"></script>
+<!-- Rewardful affiliate tracking. Replace YOUR_REWARDFUL_API_KEY with the real API key from your Rewardful account (Settings > API). This must load on every page you want affiliate clicks tracked on. -->
+<script>(function(w,r){w._rwq=r;w[r]=w[r]||function(){(w[r].q=w[r].q||[]).push(arguments)}})(window,'rewardful');</script>
+<script async src="https://r.wdfl.co/rw.js" data-rewardful="YOUR_REWARDFUL_API_KEY"></script>
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
@@ -148,7 +151,7 @@ h2 span { color:var(--orange); }
 .g-text strong { display:block; font-family:var(--font-h); font-size:18px; text-transform:uppercase; letter-spacing:.04em; }
 .g-text span { color:var(--muted); font-size:13px; }
 
-.signup-modal { position:fixed; inset:0; z-index:50; display:none; align-items:center; justify-content:center; padding:18px; background:rgba(22,22,22,.62); }
+.signup-modal { position:fixed; inset:0; z-index:50; display:none; align-items:center; justify-content:center; padding:18px; background:rgba(15,15,15,.72); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); }
 .signup-modal.is-open { display:flex; }
 .signup-panel { position:relative; width:min(100%,540px); max-height:min(92vh,760px); overflow:auto; background:#fff; border-radius:26px; box-shadow:0 26px 74px rgba(0,0,0,.28); }
 .signup-close { position:absolute; top:14px; right:14px; width:40px; height:40px; border:0; border-radius:50%; background:var(--orange-soft); color:var(--orange-dark); cursor:pointer; display:grid; place-items:center; z-index:2; }
@@ -220,6 +223,144 @@ h2 span { color:var(--orange); }
   .checkout-review-total { font-size:19px; }
   #stripe-checkout { min-height:360px; padding:8px; }
 }
+
+/* ===================== FOOTER ===================== */
+.site-footer { background:var(--ink); color:#fff; padding:clamp(46px,6vw,66px) 0 0; }
+.footer-top { display:grid; grid-template-columns:1.15fr 1fr 1fr 1fr; gap:clamp(28px,4vw,40px); padding-bottom:40px; border-bottom:1px solid rgba(255,255,255,.12); }
+.footer-brand-block .logo-text { color:#fff; margin-bottom:10px; }
+.footer-brand-block .logo-text span { color:var(--orange); }
+.footer-tagline { color:#B8BCC4; font-size:14px; line-height:1.6; max-width:280px; margin-bottom:16px; }
+.footer-social { display:flex; gap:10px; }
+.footer-social a { width:36px; height:36px; display:grid; place-items:center; border-radius:50%; background:rgba(255,255,255,.08); color:#fff; text-decoration:none; border:1px solid rgba(255,255,255,.12); }
+.footer-social a:hover { background:var(--orange); border-color:var(--orange); }
+.footer-col h4 { font-family:var(--font-h); font-size:13px; text-transform:uppercase; letter-spacing:.08em; color:#fff; margin-bottom:16px; }
+.footer-col ul { list-style:none; display:grid; gap:11px; }
+.footer-col a { color:#B8BCC4; text-decoration:none; font-size:14px; }
+.footer-col a:hover { color:#fff; }
+.footer-affiliate-card { grid-column:span 1; background:rgba(249,115,22,.10); border:1px solid rgba(249,115,22,.34); border-radius:20px; padding:22px; }
+.footer-affiliate-card i.fa-handshake { color:var(--orange); font-size:22px; margin-bottom:10px; display:block; }
+.footer-affiliate-card strong { display:block; font-family:var(--font-h); font-size:19px; text-transform:uppercase; color:#fff; margin-bottom:7px; line-height:1.15; }
+.footer-affiliate-card span { display:block; color:#C9CDD4; font-size:13px; line-height:1.55; margin-bottom:16px; }
+.footer-aff-btn { display:inline-flex; align-items:center; gap:8px; background:var(--orange); color:#fff; border:0; border-radius:999px; padding:11px 16px; font-family:var(--font-h); font-size:12.5px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; text-decoration:none; cursor:pointer; width:100%; justify-content:center; }
+.footer-aff-btn:hover { filter:brightness(1.08); }
+.footer-aff-login { display:block; text-align:center; margin-top:10px; color:#C9CDD4; font-size:12px; text-decoration:underline; background:none; border:0; cursor:pointer; width:100%; }
+.footer-aff-login:hover { color:#fff; }
+.footer-bottom { display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; padding:22px 0 26px; color:#8B8F98; font-size:12.5px; }
+.footer-bottom a { color:#8B8F98; text-decoration:none; }
+.footer-bottom a:hover { color:#fff; }
+.footer-legal-links { display:flex; gap:16px; flex-wrap:wrap; }
+@media (max-width:920px) { .footer-top { grid-template-columns:1fr 1fr; } }
+@media (max-width:640px) { .footer-top { grid-template-columns:1fr; } .footer-bottom { flex-direction:column; align-items:flex-start; } }
+
+/* ===================== AFFILIATE MODAL EXTRAS ===================== */
+.signup-form textarea { width:100%; border:1px solid var(--border); border-radius:13px; padding:12px; font:600 14px var(--font-b); color:var(--ink); background:#fff; resize:vertical; min-height:78px; }
+.signup-form textarea:focus { outline:3px solid rgba(249,115,22,.15); border-color:var(--orange); }
+.consent-row { display:flex; align-items:flex-start; gap:10px; background:#fffaf6; border:1px solid rgba(249,115,22,.26); border-radius:14px; padding:13px; }
+.consent-row input[type="checkbox"] { margin-top:3px; width:16px; height:16px; accent-color:var(--orange); flex-shrink:0; }
+.consent-row label { font-size:12.5px; color:#5f3c25; line-height:1.55; font-weight:600; text-transform:none; letter-spacing:0; }
+.consent-row a { color:var(--orange-dark); font-weight:800; }
+.privacy-note { display:flex; gap:10px; align-items:flex-start; background:#F4F8F5; border:1px solid #CDE7D4; border-radius:14px; padding:13px 14px; font-size:12.5px; color:#245C36; line-height:1.55; }
+.privacy-note i { color:#22A55A; margin-top:2px; }
+.aff-success { text-align:center; padding:8px 4px 4px; }
+.aff-success-icon { width:66px; height:66px; margin:0 auto 18px; border-radius:50%; background:var(--orange-soft); border:1px solid var(--orange-line); display:grid; place-items:center; font-size:26px; color:var(--orange); }
+.aff-success h3 { font-family:var(--font-h); font-size:30px; text-transform:uppercase; margin-bottom:10px; }
+.aff-success p { color:var(--muted); font-size:14px; line-height:1.7; margin-bottom:8px; }
+.aff-status-pill { display:inline-flex; align-items:center; gap:7px; background:#FFF6E5; color:#9A6A00; border:1px solid #F4D89A; border-radius:999px; padding:8px 14px; font-weight:800; font-size:12px; text-transform:uppercase; letter-spacing:.05em; margin:14px 0 20px; }
+
+/* Bigger, more spacious panel just for the affiliate application modal */
+#affiliateModal .signup-panel { width:min(94vw,760px); max-height:min(94vh,860px); border-radius:30px; }
+#affiliateModal .signup-form-wrap { padding:52px 46px 40px; }
+#affiliateModal .signup-form-wrap h3 { font-size:44px; }
+#affiliateModal .signup-copy { font-size:15px; max-width:560px; }
+#affiliateModal .field-row { gap:16px; }
+#affiliateModal .aff-success { padding:20px 12px 8px; max-width:520px; margin:0 auto; }
+#affiliateModal .aff-success h3 { font-size:36px; }
+#affiliateModal .aff-success-icon { width:78px; height:78px; font-size:30px; }
+@media (max-width:640px) {
+  #affiliateModal .signup-form-wrap { padding:40px 20px 26px; }
+  #affiliateModal .signup-form-wrap h3 { font-size:32px; }
+}
+.aff-code-note { background:var(--orange-soft); border:1px solid var(--orange-line); border-radius:16px; padding:14px; font-size:13px; color:#6C4A36; text-align:left; margin-top:6px; }
+.form-error { display:none; background:#fff0f0; border:1px solid #ffd0d0; color:#9a1b1b; border-radius:12px; padding:10px 13px; font-size:12.5px; }
+.form-error.is-visible { display:block; }
+.link-btn { background:none; border:0; color:var(--orange-dark); font-weight:800; font-size:13px; text-decoration:underline; cursor:pointer; padding:0; }
+.modal-switch { text-align:center; font-size:13px; color:var(--muted); margin-top:6px; }
+
+/* ===================== AFFILIATE DASHBOARD ===================== */
+.aff-overlay { position:fixed; inset:0; z-index:60; display:none; background:#F5F6F8; overflow-y:auto; }
+.aff-overlay.is-open { display:block; }
+.aff-shell { display:grid; grid-template-columns:250px 1fr; min-height:100vh; }
+.aff-sidebar { background:var(--ink); color:#fff; padding:26px 18px; display:flex; flex-direction:column; }
+.aff-sidebar-logo { display:flex; align-items:center; gap:10px; font-family:var(--font-h); font-size:19px; text-transform:uppercase; color:#fff; margin-bottom:6px; padding:0 6px; }
+.aff-sidebar-logo span { color:var(--orange); }
+.aff-sidebar-tag { color:#9297A1; font-size:11px; letter-spacing:.08em; text-transform:uppercase; padding:0 6px; margin-bottom:26px; }
+.aff-nav { list-style:none; display:grid; gap:4px; flex:1; }
+.aff-nav a { display:flex; align-items:center; gap:12px; color:#C9CDD4; text-decoration:none; padding:11px 12px; border-radius:12px; font-size:14px; font-weight:700; }
+.aff-nav a i { width:18px; text-align:center; color:#8B8F98; }
+.aff-nav a.active, .aff-nav a:hover { background:rgba(249,115,22,.14); color:#fff; }
+.aff-nav a.active i, .aff-nav a:hover i { color:var(--orange); }
+.aff-sidebar-foot { border-top:1px solid rgba(255,255,255,.12); padding-top:14px; margin-top:14px; display:grid; gap:4px; }
+.aff-logout { display:flex; align-items:center; gap:10px; background:none; border:0; color:#C9CDD4; font-weight:700; font-size:14px; padding:10px 12px; cursor:pointer; border-radius:12px; text-align:left; }
+.aff-logout:hover { background:rgba(255,255,255,.08); color:#fff; }
+.aff-main { padding:clamp(20px,3vw,38px); }
+.aff-topbar { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:26px; }
+.aff-topbar h2 { font-family:var(--font-h); font-size:clamp(24px,3vw,30px); text-transform:uppercase; margin-bottom:5px; }
+.aff-topbar p { color:var(--muted); font-size:14px; }
+.aff-close-dash { border:1px solid var(--border); background:#fff; border-radius:12px; padding:9px 14px; font-weight:800; font-size:12.5px; color:#333; cursor:pointer; display:inline-flex; align-items:center; gap:8px; }
+.aff-highlights { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:22px; }
+.aff-card { background:#fff; border:1px solid var(--border); border-radius:20px; padding:18px; box-shadow:0 12px 28px rgba(24,24,24,.045); }
+.aff-card-head { display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; }
+.aff-card-head span.label { display:flex; align-items:center; gap:8px; font-size:13px; font-weight:700; color:#4A4E57; }
+.aff-card-head span.label i { color:var(--orange); }
+.aff-badge-up { color:#1C9A54; background:#E9F9EF; border-radius:999px; padding:3px 8px; font-size:11.5px; font-weight:800; }
+.aff-card strong { font-family:var(--font-h); font-size:32px; text-transform:uppercase; line-height:1; display:block; }
+.aff-referral-box { background:#fff; border:1px solid var(--border); border-radius:20px; padding:20px; margin-bottom:22px; box-shadow:0 12px 28px rgba(24,24,24,.045); }
+.aff-referral-box h4 { font-family:var(--font-h); font-size:18px; text-transform:uppercase; margin-bottom:4px; }
+.aff-referral-box p.sub { color:var(--muted); font-size:13px; margin-bottom:14px; }
+.aff-referral-row { display:flex; gap:10px; flex-wrap:wrap; }
+.aff-referral-row input { flex:1; min-width:220px; border:1px solid var(--border); border-radius:13px; padding:13px 14px; font-weight:700; font-size:13.5px; background:#FAFAFA; color:var(--ink); }
+.aff-copy-btn { background:var(--ink); color:#fff; border:0; border-radius:13px; padding:0 20px; font-weight:800; font-size:13px; cursor:pointer; display:inline-flex; align-items:center; gap:8px; }
+.aff-copy-btn:hover { background:#000; }
+.aff-copy-btn.copied { background:#1C9A54; }
+.aff-grid-2 { display:grid; grid-template-columns:1.5fr 1fr; gap:16px; align-items:start; }
+.aff-panel { background:#fff; border:1px solid var(--border); border-radius:20px; padding:20px; box-shadow:0 12px 28px rgba(24,24,24,.045); }
+.aff-panel h4 { font-family:var(--font-h); font-size:18px; text-transform:uppercase; margin-bottom:14px; }
+.aff-table { width:100%; border-collapse:collapse; font-size:13.5px; }
+.aff-table th { text-align:left; color:#8B8F98; font-size:11.5px; text-transform:uppercase; letter-spacing:.05em; padding:8px 10px; border-bottom:1px solid var(--border); }
+.aff-table td { padding:12px 10px; border-bottom:1px solid #F1F1F1; color:#333; }
+.aff-status-tag { padding:4px 10px; border-radius:999px; font-size:11.5px; font-weight:800; text-transform:uppercase; }
+.aff-status-tag.converted { background:#E9F9EF; color:#1C9A54; }
+.aff-status-tag.trial { background:#FFF6E5; color:#9A6A00; }
+.aff-status-tag.clicked { background:#EAF1FE; color:#2D5FD9; }
+.aff-payout-row { display:flex; justify-content:space-between; align-items:center; padding:11px 0; border-bottom:1px solid #F1F1F1; font-size:13.5px; }
+.aff-payout-row:last-child { border-bottom:0; }
+.aff-payout-row span.k { color:var(--muted); }
+.aff-payout-row span.v { font-weight:800; color:var(--ink); }
+.aff-resources { display:grid; gap:10px; margin-top:6px; }
+.aff-resources a { display:flex; align-items:center; gap:10px; background:var(--orange-soft); border:1px solid var(--orange-line); border-radius:13px; padding:11px 13px; color:var(--orange-dark); font-weight:800; font-size:13px; text-decoration:none; }
+.aff-resources a i { color:var(--orange); }
+@media (max-width:1080px) { .aff-highlights { grid-template-columns:repeat(2,1fr); } .aff-grid-2 { grid-template-columns:1fr; } }
+@media (max-width:820px) { .aff-shell { grid-template-columns:1fr; } .aff-sidebar { flex-direction:row; align-items:center; padding:14px; overflow-x:auto; } .aff-sidebar-logo,.aff-sidebar-tag { display:none; } .aff-nav { display:flex; flex-direction:row; flex:none; } .aff-sidebar-foot { border:0; margin:0 0 0 auto; padding:0; } }
+@media (max-width:560px) { .aff-highlights { grid-template-columns:1fr 1fr; } .aff-referral-row { flex-direction:column; } .aff-copy-btn { justify-content:center; padding:13px; } }
+
+/* ===================== ADMIN PANEL (internal / demo use) ===================== */
+.admin-overlay { position:fixed; inset:0; z-index:70; display:none; background:rgba(15,15,15,.7); align-items:center; justify-content:center; padding:18px; }
+.admin-overlay.is-open { display:flex; }
+.admin-panel { width:min(100%,880px); max-height:88vh; overflow:auto; background:#fff; border-radius:24px; padding:28px; position:relative; box-shadow:0 26px 74px rgba(0,0,0,.3); }
+.admin-panel h3 { font-family:var(--font-h); font-size:26px; text-transform:uppercase; margin-bottom:6px; }
+.admin-panel > p { color:var(--muted); font-size:13.5px; margin-bottom:18px; }
+.admin-gate { display:grid; gap:12px; max-width:320px; margin:20px auto; text-align:center; }
+.admin-gate input { border:1px solid var(--border); border-radius:13px; padding:13px 14px; font-weight:700; }
+.admin-close { position:absolute; top:16px; right:16px; width:38px; height:38px; border:0; border-radius:50%; background:var(--orange-soft); color:var(--orange-dark); cursor:pointer; }
+.admin-table-wrap { overflow-x:auto; }
+.admin-table { width:100%; border-collapse:collapse; font-size:13px; min-width:720px; }
+.admin-table th { text-align:left; color:#8B8F98; text-transform:uppercase; font-size:11px; letter-spacing:.05em; padding:9px; border-bottom:1px solid var(--border); }
+.admin-table td { padding:11px 9px; border-bottom:1px solid #F1F1F1; vertical-align:middle; }
+.admin-approve, .admin-deny { border:0; border-radius:9px; padding:7px 11px; font-weight:800; font-size:11.5px; cursor:pointer; text-transform:uppercase; margin-right:6px; }
+.admin-approve { background:#1C9A54; color:#fff; }
+.admin-deny { background:#f1f1f1; color:#555; }
+.admin-empty { text-align:center; color:var(--muted); padding:34px 0; font-size:14px; }
+.admin-note { background:#FFF6E5; border:1px solid #F4D89A; color:#7A5600; border-radius:12px; padding:11px 13px; font-size:12px; line-height:1.55; margin-top:16px; }
 </style>
 </head>
 <body>
@@ -311,6 +452,51 @@ h2 span { color:var(--orange); }
     <div class="g-text"><strong>Clear Trial. Clear Price. Real Access.</strong><span>Start free for 7 days. After your trial, access continues at $11/month unless canceled. Card setup is handled securely by Stripe on this page.</span></div>
   </div>
 </div>
+
+<footer class="site-footer">
+  <div class="container footer-top">
+    <div class="footer-brand-block">
+      <div class="logo-text">Roots <span>&amp;</span> Routes</div>
+      <p class="footer-tagline">The traveler's unfair advantage. Real destination costs, smarter flight timing, and AI trip planning — before you land.</p>
+      <div class="footer-social" aria-label="Social links">
+        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+        <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="#offer">What You Get</a></li>
+        <li><a href="#why">Why Roots &amp; Routes</a></li>
+        <li><a href="#cta" class="signup-trigger">Start Free Trial</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#" onclick="return false;">Privacy Policy</a></li>
+        <li><a href="#" onclick="return false;">Terms of Service</a></li>
+        <li><a href="#" onclick="return false;">Contact Support</a></li>
+      </ul>
+    </div>
+    <div class="footer-affiliate-card">
+      <i class="fa-solid fa-handshake"></i>
+      <strong>Partner &amp; Earn</strong>
+      <span>Promote Roots &amp; Routes on your platform and earn commission on every traveler you refer.</span>
+      <a href="#" id="footerAffiliateApplyLink" class="footer-aff-btn"><i class="fa-solid fa-arrow-right"></i> Become an Affiliate</a>
+      <button type="button" id="footerAffiliateLoginLink" class="footer-aff-login">Already approved? Affiliate Login</button>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>&copy; <span id="footerYear">2026</span> Roots &amp; Routes. All rights reserved.</span>
+    <div class="footer-legal-links">
+      <a href="#" onclick="return false;">Privacy</a>
+      <a href="#" onclick="return false;">Terms</a>
+      <a href="#" id="footerAffiliateAdminLink">Affiliate Admin</a>
+    </div>
+  </div>
+</footer>
 </div>
 
 <div class="signup-modal" id="signupModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="signupTitle">
@@ -364,6 +550,209 @@ h2 span { color:var(--orange); }
           <p class="signup-secure"><i class="fa-solid fa-shield-halved"></i> Complete card setup here. After checkout, access should redirect to your private flight savings page.</p>
         </div>
       </form>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== AFFILIATE APPLICATION MODAL ===================== -->
+<div class="signup-modal" id="affiliateModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="affiliateTitle">
+  <div class="signup-panel">
+    <button class="signup-close" type="button" id="affiliateClose" aria-label="Close affiliate application"><i class="fa-solid fa-xmark"></i></button>
+    <div class="signup-form-wrap">
+      <div class="signup-kicker">Partner Program</div>
+      <h3 id="affiliateTitle">Become An Affiliate</h3>
+      <p class="signup-copy">Promote Roots &amp; Routes to your audience and earn commission on every traveler who joins through your link. Applications are reviewed by our team.</p>
+
+      <!-- Step 1: Application form -->
+      <form class="signup-form" id="affiliate-form">
+        <div class="field-row">
+          <label>First Name<input type="text" name="firstName" id="aff-firstName" autocomplete="given-name" placeholder="First name" required></label>
+          <label>Last Name<input type="text" name="lastName" id="aff-lastName" autocomplete="family-name" placeholder="Last name" required></label>
+        </div>
+        <div class="field-row">
+          <label>Email Address<input type="email" name="email" id="aff-email" autocomplete="email" placeholder="you@example.com" required></label>
+          <label>Phone Number<input type="tel" name="phone" id="aff-phone" autocomplete="tel" placeholder="(555) 123-4567" required></label>
+        </div>
+        <label>Which platform will you use to promote Roots &amp; Routes?
+          <select name="platform" id="aff-platform" required>
+            <option value="">Select a platform</option>
+            <option>Instagram</option>
+            <option>TikTok</option>
+            <option>YouTube</option>
+            <option>Facebook</option>
+            <option>Blog / Website</option>
+            <option>Podcast</option>
+            <option>Email Newsletter</option>
+            <option>Other</option>
+          </select>
+        </label>
+        <label>Your Handle, Channel, or Website Link<input type="text" name="promoUrl" id="aff-promoUrl" placeholder="@yourhandle or https://yoursite.com" required></label>
+        <label>Tell us a little about your audience (optional)<textarea name="audience" id="aff-audience" placeholder="Who follows you, and how do you plan to share Roots &amp; Routes?"></textarea></label>
+
+        <div class="privacy-note">
+          <i class="fa-solid fa-lock"></i>
+          <span>Your information is kept private. We will never sell or share your personal details with third parties — it's used only to review your affiliate application and manage your partner account.</span>
+        </div>
+
+        <div class="consent-row">
+          <input type="checkbox" id="aff-consent" name="consent" required>
+          <label for="aff-consent">I agree to the <a href="#" onclick="return false;">Affiliate Program Terms</a> and <a href="#" onclick="return false;">Privacy Policy</a>, and confirm the information above is accurate.</label>
+        </div>
+
+        <div class="form-error" id="affiliate-form-error">Please fill out every field and check the consent box to continue.</div>
+
+        <button class="btn-accent" id="affiliate-submit" type="submit"><i class="fa-solid fa-paper-plane"></i> Submit Application</button>
+        <p class="signup-secure"><i class="fa-solid fa-shield-halved"></i> No payment required to apply. We'll review your details and follow up by email.</p>
+      </form>
+
+      <!-- Step 2: Pending approval confirmation -->
+      <div class="aff-success" id="affiliate-success" style="display:none;">
+        <div class="aff-success-icon"><i class="fa-solid fa-check"></i></div>
+        <h3>Thank You For Signing Up!</h3>
+        <div class="aff-status-pill"><i class="fa-solid fa-hourglass-half"></i> Your Approval Is Pending</div>
+        <p>Please give us up to <strong>72 hours</strong> to review your application. We'll email you at <strong id="affiliate-success-email">your email</strong> once a final decision is made.</p>
+        <p>If you're approved, that email will include a unique <strong>affiliate access code</strong> you'll use to unlock your partner dashboard.</p>
+        <button class="btn-accent" id="affiliate-success-done" type="button" style="margin-top:6px;"><i class="fa-solid fa-check"></i> Done</button>
+        <p class="modal-switch">Already have an access code? <button type="button" class="link-btn" id="affiliate-success-login">Log in to your dashboard</button></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== AFFILIATE LOGIN MODAL ===================== -->
+<div class="signup-modal" id="affiliateLoginModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="affiliateLoginTitle">
+  <div class="signup-panel">
+    <button class="signup-close" type="button" id="affiliateLoginClose" aria-label="Close affiliate login"><i class="fa-solid fa-xmark"></i></button>
+    <div class="signup-form-wrap">
+      <div class="signup-kicker">Partner Program</div>
+      <h3 id="affiliateLoginTitle">Affiliate Login</h3>
+      <p class="signup-copy">Enter the email you applied with and the access code we emailed you once your application was approved.</p>
+      <form class="signup-form" id="affiliate-login-form">
+        <label>Email Address<input type="email" name="email" id="aff-login-email" autocomplete="email" placeholder="you@example.com" required></label>
+        <label>Access Code<input type="text" name="code" id="aff-login-code" placeholder="e.g. RR-4F82K1" required style="text-transform:uppercase;"></label>
+        <div class="form-error" id="affiliate-login-error">We couldn't find an approved affiliate with that email and code.</div>
+        <button class="btn-accent" id="affiliate-login-submit" type="submit"><i class="fa-solid fa-right-to-bracket"></i> Enter Dashboard</button>
+        <p class="modal-switch">Not a partner yet? <button type="button" class="link-btn" id="affiliate-login-apply">Apply for the affiliate program</button></p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== AFFILIATE DASHBOARD ===================== -->
+<div class="aff-overlay" id="affiliateDashboard" aria-hidden="true" role="dialog" aria-modal="true">
+  <div class="aff-shell">
+    <aside class="aff-sidebar">
+      <div class="aff-sidebar-logo">Roots <span>&amp;</span> Routes</div>
+      <div class="aff-sidebar-tag">Partner Dashboard</div>
+      <ul class="aff-nav">
+        <li><a href="#" class="active"><i class="fa-solid fa-gauge-high"></i> Dashboard</a></li>
+        <li><a href="#" onclick="return false;"><i class="fa-solid fa-link"></i> Referral Links</a></li>
+        <li><a href="#" onclick="return false;"><i class="fa-solid fa-sack-dollar"></i> Commissions</a></li>
+        <li><a href="#" onclick="return false;"><i class="fa-solid fa-wallet"></i> Payouts</a></li>
+        <li><a href="#" onclick="return false;"><i class="fa-solid fa-photo-film"></i> Marketing Resources</a></li>
+        <li><a href="#" onclick="return false;"><i class="fa-solid fa-gear"></i> Settings</a></li>
+      </ul>
+      <div class="aff-sidebar-foot">
+        <button class="aff-logout" id="affiliateLogout"><i class="fa-solid fa-right-from-bracket"></i> Log Out</button>
+      </div>
+    </aside>
+    <main class="aff-main">
+      <div class="aff-topbar">
+        <div>
+          <h2 id="aff-welcome-name">Welcome back!</h2>
+          <p>Here's how your referrals are performing. Powered by Rewardful.</p>
+        </div>
+        <button class="aff-close-dash" id="affiliateDashClose"><i class="fa-solid fa-xmark"></i> Close Dashboard</button>
+      </div>
+
+      <div class="aff-highlights">
+        <div class="aff-card">
+          <div class="aff-card-head"><span class="label"><i class="fa-solid fa-arrow-pointer"></i> Link Clicks</span><span class="aff-badge-up" id="aff-stat-clicks-badge">+0%</span></div>
+          <strong id="aff-stat-clicks">0</strong>
+        </div>
+        <div class="aff-card">
+          <div class="aff-card-head"><span class="label"><i class="fa-solid fa-user-plus"></i> Signups</span><span class="aff-badge-up" id="aff-stat-signups-badge">+0%</span></div>
+          <strong id="aff-stat-signups">0</strong>
+        </div>
+        <div class="aff-card">
+          <div class="aff-card-head"><span class="label"><i class="fa-solid fa-circle-check"></i> Conversions</span><span class="aff-badge-up" id="aff-stat-conversions-badge">+0%</span></div>
+          <strong id="aff-stat-conversions">0</strong>
+        </div>
+        <div class="aff-card">
+          <div class="aff-card-head"><span class="label"><i class="fa-solid fa-sack-dollar"></i> Commission Earned</span><span class="aff-badge-up" id="aff-stat-commission-badge">+0%</span></div>
+          <strong id="aff-stat-commission">$0</strong>
+        </div>
+      </div>
+
+      <div class="aff-referral-box">
+        <h4>Your Referral Link</h4>
+        <p class="sub">Share this link anywhere — every trial signup through it is tracked automatically by Rewardful.</p>
+        <div class="aff-referral-row">
+          <input type="text" id="aff-referral-link" readonly value="https://rootsandroutes.com/?via=">
+          <button class="aff-copy-btn" id="aff-copy-link" type="button"><i class="fa-solid fa-copy"></i> Copy Link</button>
+        </div>
+      </div>
+
+      <div class="aff-grid-2">
+        <div class="aff-panel">
+          <h4>Recent Referral Activity</h4>
+          <table class="aff-table" id="aff-activity-table">
+            <thead>
+              <tr><th>Date</th><th>Visitor</th><th>Status</th><th>Commission</th></tr>
+            </thead>
+            <tbody id="aff-activity-body"></tbody>
+          </table>
+        </div>
+        <div class="aff-panel">
+          <h4>Payout Info</h4>
+          <div class="aff-payout-row"><span class="k">Payout Method</span><span class="v">Via Rewardful</span></div>
+          <div class="aff-payout-row"><span class="k">Commission Rate</span><span class="v">20% recurring</span></div>
+          <div class="aff-payout-row"><span class="k">Current Balance</span><span class="v" id="aff-payout-balance">$0.00</span></div>
+          <div class="aff-payout-row"><span class="k">Next Payout</span><span class="v">1st of the month</span></div>
+          <div class="aff-resources">
+            <a href="#" onclick="return false;"><i class="fa-solid fa-image"></i> Download brand assets</a>
+            <a href="#" onclick="return false;"><i class="fa-solid fa-envelope"></i> Email swipe copy</a>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- ===================== AFFILIATE ADMIN PANEL (internal / demo use only) ===================== -->
+<!--
+  DEMO ONLY: this panel reads/writes applications from the browser's localStorage so you can see
+  the full apply -> approve -> code -> login -> dashboard flow working end to end without a backend.
+  For production, replace this with a real authenticated admin page (e.g. a protected Netlify
+  Function / small internal tool) that:
+    1. Stores applications in a real database.
+    2. On "Approve", creates the affiliate in Rewardful via their API and generates the access code.
+    3. Emails the code to the applicant automatically (e.g. via SendGrid/Postmark), instead of
+       displaying it on screen like this demo does.
+-->
+<div class="admin-overlay" id="affiliateAdminOverlay">
+  <div class="admin-panel">
+    <button class="admin-close" id="adminClose" aria-label="Close admin panel"><i class="fa-solid fa-xmark"></i></button>
+    <h3>Affiliate Admin</h3>
+    <p>Review applications, approve partners, and issue access codes. (Demo panel — stored locally in this browser.)</p>
+
+    <div class="admin-gate" id="admin-gate">
+      <input type="password" id="admin-password" placeholder="Admin password">
+      <button class="btn-accent" id="admin-gate-submit" type="button" style="max-width:none;">Unlock Admin Panel</button>
+      <div class="form-error" id="admin-gate-error">Incorrect password.</div>
+    </div>
+
+    <div id="admin-content" style="display:none;">
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr><th>Applicant</th><th>Email</th><th>Platform</th><th>Status</th><th>Code</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="admin-table-body"></tbody>
+        </table>
+      </div>
+      <div class="admin-empty" id="admin-empty" style="display:none;">No affiliate applications yet.</div>
+      <div class="admin-note"><i class="fa-solid fa-circle-info"></i> In production, approving an applicant here should call your backend to create the affiliate in Rewardful and automatically email their access code — this demo simply generates and displays the code.</div>
     </div>
   </div>
 </div>
@@ -454,6 +843,321 @@ h2 span { color:var(--orange); }
       showCheckoutError('Checkout could not load yet. Make sure your Stripe publishable key is added and your Netlify function creates an embedded Checkout Session with a 7-day trial subscription at $11/month.');
     }
   });
+</script>
+
+<script>
+/* =====================================================================
+   AFFILIATE PROGRAM — apply, admin approval, login, dashboard
+   ---------------------------------------------------------------------
+   This runs entirely client-side against localStorage so the full flow
+   (apply -> pending -> admin approves -> code issued -> login -> dashboard)
+   works today as a demo. Before going live, swap the marked sections for
+   real backend calls:
+     - Saving an application  -> your database (e.g. a Netlify Function
+       that writes to Airtable/Supabase/etc.) instead of localStorage.
+     - Admin approve          -> Rewardful "create affiliate" API call
+       (server-side, using your secret Rewardful API key) + an email
+       provider (SendGrid/Postmark) to send the access code.
+     - Dashboard stats        -> Rewardful's API, fetched through a small
+       server-side proxy that looks up stats for the logged-in affiliate.
+   ===================================================================== */
+(function () {
+  const STORAGE_KEY = 'rr_affiliate_applications';
+  const SESSION_KEY = 'rr_affiliate_session';
+  const ADMIN_PASSWORD = 'rootsandroutes'; // DEMO ONLY. Replace with real authenticated admin access before launch.
+
+  document.getElementById('footerYear').textContent = new Date().getFullYear();
+
+  // ---------- storage helpers ----------
+  function getApplications() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }
+    catch (e) { return []; }
+  }
+  function saveApplications(list) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+  }
+  function generateCode() {
+    return 'RR-' + Math.random().toString(36).slice(2, 8).toUpperCase();
+  }
+
+  // ---------- generic modal helpers ----------
+  function openModal(modal, focusSelector) {
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('modal-open');
+    if (focusSelector) modal.querySelector(focusSelector)?.focus();
+  }
+  function closeModal(modal) {
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('modal-open');
+  }
+
+  const affiliateModal = document.getElementById('affiliateModal');
+  const affiliateLoginModal = document.getElementById('affiliateLoginModal');
+  const affiliateForm = document.getElementById('affiliate-form');
+  const affiliateSuccess = document.getElementById('affiliate-success');
+  const affiliateFormError = document.getElementById('affiliate-form-error');
+
+  function resetAffiliateModal() {
+    affiliateForm.style.display = 'grid';
+    affiliateForm.reset();
+    affiliateFormError.classList.remove('is-visible');
+    affiliateSuccess.style.display = 'none';
+  }
+
+  // Open affiliate application modal
+  document.getElementById('footerAffiliateApplyLink').addEventListener('click', (e) => {
+    e.preventDefault();
+    resetAffiliateModal();
+    openModal(affiliateModal, '#aff-firstName');
+  });
+  document.getElementById('affiliateClose').addEventListener('click', () => closeModal(affiliateModal));
+  affiliateModal.addEventListener('click', (e) => { if (e.target === affiliateModal) closeModal(affiliateModal); });
+
+  // Open affiliate login modal
+  function openAffiliateLogin() {
+    document.getElementById('affiliate-login-error').classList.remove('is-visible');
+    openModal(affiliateLoginModal, '#aff-login-email');
+  }
+  document.getElementById('footerAffiliateLoginLink').addEventListener('click', openAffiliateLogin);
+  document.getElementById('affiliate-success-login').addEventListener('click', () => { closeModal(affiliateModal); openAffiliateLogin(); });
+  document.getElementById('affiliate-login-apply').addEventListener('click', () => { closeModal(affiliateLoginModal); resetAffiliateModal(); openModal(affiliateModal, '#aff-firstName'); });
+  document.getElementById('affiliateLoginClose').addEventListener('click', () => closeModal(affiliateLoginModal));
+  affiliateLoginModal.addEventListener('click', (e) => { if (e.target === affiliateLoginModal) closeModal(affiliateLoginModal); });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (affiliateModal.classList.contains('is-open')) closeModal(affiliateModal);
+    if (affiliateLoginModal.classList.contains('is-open')) closeModal(affiliateLoginModal);
+  });
+
+  // ---------- Step 1: submit application ----------
+  affiliateForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    const consent = document.getElementById('aff-consent').checked;
+    if (!affiliateForm.checkValidity() || !consent) {
+      affiliateFormError.classList.add('is-visible');
+      affiliateForm.reportValidity();
+      return;
+    }
+    affiliateFormError.classList.remove('is-visible');
+
+    const application = {
+      id: 'app_' + Date.now(),
+      firstName: document.getElementById('aff-firstName').value.trim(),
+      lastName: document.getElementById('aff-lastName').value.trim(),
+      email: document.getElementById('aff-email').value.trim().toLowerCase(),
+      phone: document.getElementById('aff-phone').value.trim(),
+      platform: document.getElementById('aff-platform').value,
+      promoUrl: document.getElementById('aff-promoUrl').value.trim(),
+      audience: document.getElementById('aff-audience').value.trim(),
+      status: 'pending', // pending | approved | denied
+      code: null,
+      appliedAt: new Date().toISOString()
+    };
+
+    // TODO (production): POST `application` to your backend instead of localStorage.
+    const applications = getApplications();
+    applications.push(application);
+    saveApplications(applications);
+
+    document.getElementById('affiliate-success-email').textContent = application.email;
+    affiliateForm.style.display = 'none';
+    affiliateSuccess.style.display = 'block';
+  });
+
+  document.getElementById('affiliate-success-done').addEventListener('click', () => closeModal(affiliateModal));
+
+  // ---------- Affiliate login ----------
+  document.getElementById('affiliate-login-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    const email = document.getElementById('aff-login-email').value.trim().toLowerCase();
+    const code = document.getElementById('aff-login-code').value.trim().toUpperCase();
+    const loginError = document.getElementById('affiliate-login-error');
+
+    // TODO (production): validate against your backend / Rewardful instead of localStorage.
+    const match = getApplications().find((a) => a.email === email && a.code === code && a.status === 'approved');
+
+    if (!match) {
+      loginError.classList.add('is-visible');
+      return;
+    }
+    loginError.classList.remove('is-visible');
+    localStorage.setItem(SESSION_KEY, JSON.stringify({ id: match.id, email: match.email }));
+    closeModal(affiliateLoginModal);
+    openAffiliateDashboard(match);
+  });
+
+  // ---------- Affiliate dashboard ----------
+  const affiliateDashboard = document.getElementById('affiliateDashboard');
+
+  function seededDemoStats(seedString) {
+    // Deterministic "random" demo numbers so the same affiliate always sees consistent stats.
+    // TODO (production): replace entirely with real numbers fetched from the Rewardful API.
+    let seed = 0;
+    for (let i = 0; i < seedString.length; i++) seed = (seed * 31 + seedString.charCodeAt(i)) % 100000;
+    const rand = (min, max) => min + (seed = (seed * 9301 + 49297) % 233280) / 233280 * (max - min);
+    const clicks = Math.round(rand(120, 640));
+    const signups = Math.round(clicks * rand(0.08, 0.22));
+    const conversions = Math.round(signups * rand(0.3, 0.6));
+    const commissionPerConversion = 2.2; // 20% recurring commission on the $11/month plan
+    return { clicks, signups, conversions, commission: (conversions * commissionPerConversion).toFixed(2) };
+  }
+
+  function openAffiliateDashboard(applicant) {
+    document.getElementById('aff-welcome-name').textContent = 'Welcome back, ' + applicant.firstName + '!';
+    const stats = seededDemoStats(applicant.code || applicant.email);
+    document.getElementById('aff-stat-clicks').textContent = stats.clicks;
+    document.getElementById('aff-stat-signups').textContent = stats.signups;
+    document.getElementById('aff-stat-conversions').textContent = stats.conversions;
+    document.getElementById('aff-stat-commission').textContent = '$' + stats.commission;
+    document.getElementById('aff-stat-clicks-badge').textContent = '+12%';
+    document.getElementById('aff-stat-signups-badge').textContent = '+8%';
+    document.getElementById('aff-stat-conversions-badge').textContent = '+5%';
+    document.getElementById('aff-stat-commission-badge').textContent = '+10%';
+    document.getElementById('aff-payout-balance').textContent = '$' + stats.commission;
+
+    const refLink = 'https://rootsandroutes.com/?via=' + (applicant.code || '').replace('RR-', '');
+    document.getElementById('aff-referral-link').value = refLink;
+
+    const statuses = ['converted', 'trial', 'clicked'];
+    const names = ['A. Traveler', 'J. Smith', 'M. Rivera', 'K. Chen', 'S. Patel'];
+    const tbody = document.getElementById('aff-activity-body');
+    tbody.innerHTML = '';
+    for (let i = 0; i < 5; i++) {
+      const status = statuses[i % statuses.length];
+      const label = status === 'converted' ? 'Converted' : status === 'trial' ? 'On Trial' : 'Clicked Link';
+      const commission = status === 'converted' ? '$2.20' : '—';
+      const d = new Date(Date.now() - i * 86400000 * 2);
+      const row = document.createElement('tr');
+      row.innerHTML = '<td>' + d.toLocaleDateString() + '</td><td>' + names[i % names.length] + '</td>' +
+        '<td><span class="aff-status-tag ' + status + '">' + label + '</span></td><td>' + commission + '</td>';
+      tbody.appendChild(row);
+    }
+
+    openModal(affiliateDashboard, null);
+  }
+
+  document.getElementById('affiliateDashClose').addEventListener('click', closeAffiliateDashboard);
+  document.getElementById('affiliateLogout').addEventListener('click', () => {
+    localStorage.removeItem(SESSION_KEY);
+    closeAffiliateDashboard();
+  });
+  function closeAffiliateDashboard() {
+    affiliateDashboard.classList.remove('is-open');
+    affiliateDashboard.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('modal-open');
+  }
+  document.getElementById('aff-copy-link').addEventListener('click', () => {
+    const input = document.getElementById('aff-referral-link');
+    input.select();
+    input.setSelectionRange(0, 99999);
+    navigator.clipboard?.writeText(input.value);
+    const btn = document.getElementById('aff-copy-link');
+    btn.classList.add('copied');
+    btn.innerHTML = '<i class="fa-solid fa-check"></i> Copied!';
+    setTimeout(() => { btn.classList.remove('copied'); btn.innerHTML = '<i class="fa-solid fa-copy"></i> Copy Link'; }, 1800);
+  });
+
+  // Auto-open dashboard if there's an active session on page load.
+  (function restoreSession() {
+    try {
+      const session = JSON.parse(localStorage.getItem(SESSION_KEY));
+      if (!session) return;
+      const applicant = getApplications().find((a) => a.id === session.id && a.status === 'approved');
+      if (applicant) openAffiliateDashboard(applicant);
+    } catch (e) { /* no-op */ }
+  })();
+
+  // ---------- Admin panel (demo) ----------
+  const adminOverlay = document.getElementById('affiliateAdminOverlay');
+  const adminGate = document.getElementById('admin-gate');
+  const adminContent = document.getElementById('admin-content');
+
+  document.getElementById('footerAffiliateAdminLink').addEventListener('click', (e) => {
+    e.preventDefault();
+    adminGate.style.display = 'grid';
+    adminContent.style.display = 'none';
+    document.getElementById('admin-password').value = '';
+    document.getElementById('admin-gate-error').classList.remove('is-visible');
+    adminOverlay.classList.add('is-open');
+  });
+  document.getElementById('adminClose').addEventListener('click', () => adminOverlay.classList.remove('is-open'));
+  adminOverlay.addEventListener('click', (e) => { if (e.target === adminOverlay) adminOverlay.classList.remove('is-open'); });
+
+  document.getElementById('admin-gate-submit').addEventListener('click', () => {
+    const pass = document.getElementById('admin-password').value;
+    // TODO (production): replace with real server-side authenticated admin access.
+    if (pass !== ADMIN_PASSWORD) {
+      document.getElementById('admin-gate-error').classList.add('is-visible');
+      return;
+    }
+    adminGate.style.display = 'none';
+    adminContent.style.display = 'block';
+    renderAdminTable();
+  });
+
+  function renderAdminTable() {
+    const applications = getApplications();
+    const tbody = document.getElementById('admin-table-body');
+    const empty = document.getElementById('admin-empty');
+    tbody.innerHTML = '';
+
+    if (!applications.length) {
+      empty.style.display = 'block';
+      return;
+    }
+    empty.style.display = 'none';
+
+    applications.slice().reverse().forEach((app) => {
+      const row = document.createElement('tr');
+      const statusLabel = app.status === 'approved' ? '<span class="aff-status-tag converted">Approved</span>'
+        : app.status === 'denied' ? '<span class="aff-status-tag" style="background:#F1F1F1;color:#777;">Denied</span>'
+        : '<span class="aff-status-tag trial">Pending</span>';
+
+      const actions = app.status === 'pending'
+        ? '<button class="admin-approve" data-id="' + app.id + '">Approve</button><button class="admin-deny" data-id="' + app.id + '">Deny</button>'
+        : '—';
+
+      row.innerHTML =
+        '<td><strong>' + app.firstName + ' ' + app.lastName + '</strong></td>' +
+        '<td>' + app.email + '</td>' +
+        '<td>' + app.platform + '</td>' +
+        '<td>' + statusLabel + '</td>' +
+        '<td>' + (app.code || '—') + '</td>' +
+        '<td>' + actions + '</td>';
+      tbody.appendChild(row);
+    });
+
+    tbody.querySelectorAll('.admin-approve').forEach((btn) => btn.addEventListener('click', () => approveApplication(btn.dataset.id)));
+    tbody.querySelectorAll('.admin-deny').forEach((btn) => btn.addEventListener('click', () => denyApplication(btn.dataset.id)));
+  }
+
+  function approveApplication(id) {
+    const applications = getApplications();
+    const app = applications.find((a) => a.id === id);
+    if (!app) return;
+    app.status = 'approved';
+    app.code = generateCode();
+    app.approvedAt = new Date().toISOString();
+    // TODO (production): create the affiliate in Rewardful here (server-side call using your
+    // secret API key) and email `app.code` to `app.email` via SendGrid/Postmark instead of
+    // just saving it locally.
+    saveApplications(applications);
+    renderAdminTable();
+    alert('Approved ' + app.firstName + ' ' + app.lastName + '. Access code: ' + app.code + '\n\nIn production this code is emailed automatically — here it is only shown on screen for the demo.');
+  }
+
+  function denyApplication(id) {
+    const applications = getApplications();
+    const app = applications.find((a) => a.id === id);
+    if (!app) return;
+    app.status = 'denied';
+    saveApplications(applications);
+    renderAdminTable();
+  }
+})();
 </script>
 </body>
 </html>
